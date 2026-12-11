@@ -1,0 +1,32 @@
+# Filename: .gitignore
+# Project: Invoice Application
+# Author: Mahipal Singh
+# Website: https://www.mahipal.tech/
+# Purpose: Root Git ignore rules excluding Python virtual environments, caches, secrets, and Angular build outputs.
+
+# Python / Backend
+.venv/
+venv/
+backend/.venv/
+**/__pycache__/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.env
+*.env
+!.env.example
+*.log
+
+# Angular / Frontend
+node_modules/
+frontend/node_modules/
+dist/
+frontend/dist/
+.angular/
+frontend/.angular/
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

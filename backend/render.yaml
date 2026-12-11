@@ -1,0 +1,26 @@
+# Filename: render.yaml
+# Project: Invoice Application
+# Author: Mahipal Singh
+# Website: https://www.mahipal.tech/
+# Purpose: Render free-tier web service blueprint for deploying the Python FastAPI backend.
+
+services:
+  - type: web
+    name: vyapar-billing-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: vyapar_billing
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CORS_ORIGINS
+        sync: false
+      - key: ENVIRONMENT
+        value: production
+
