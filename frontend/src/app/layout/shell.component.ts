@@ -71,8 +71,8 @@ interface NavItem {
               class="nav-item"
               (click)="onNavClick()"
             >
-              <mat-icon matListItemIcon>{{ item.icon }}</mat-icon>
-              <span matListItemTitle>{{ item.label }}</span>
+              <mat-icon matListItemIcon class="nav-icon">{{ item.icon }}</mat-icon>
+              <span matListItemTitle class="nav-label">{{ item.label }}</span>
             </a>
           }
         </mat-nav-list>
@@ -155,6 +155,18 @@ interface NavItem {
         background: #0f2544;
         color: #f8fafc;
         border-right: none;
+        border-radius: 0;
+        --mdc-list-list-item-label-text-color: #e2e8f0;
+        --mdc-list-list-item-hover-label-text-color: #ffffff;
+        --mdc-list-list-item-focus-label-text-color: #ffffff;
+        --mdc-list-list-item-leading-icon-color: #93c5fd;
+        --mdc-list-list-item-hover-leading-icon-color: #ffffff;
+        --mat-list-list-item-label-text-color: #e2e8f0;
+        --mat-list-list-item-hover-label-text-color: #ffffff;
+        --mat-list-list-item-focus-label-text-color: #ffffff;
+        --mat-list-list-item-leading-icon-color: #93c5fd;
+        --mat-list-list-item-hover-leading-icon-color: #ffffff;
+        --mat-list-active-indicator-color: rgba(56, 189, 248, 0.22);
       }
       .brand-box {
         padding: 18px 16px 14px;
@@ -179,15 +191,27 @@ interface NavItem {
         color: #cbd5e1;
       }
       .nav-item {
-        color: #e2e8f0 !important;
-        margin: 4px 8px;
+        margin: 4px 10px;
         border-radius: 8px;
+        transition: background-color 0.15s ease;
       }
-      .nav-item mat-icon {
-        color: #93c5fd;
+      .nav-item:hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+      .nav-icon {
+        color: #93c5fd !important;
+      }
+      .nav-label {
+        color: #e2e8f0 !important;
+        font-weight: 500;
       }
       .active-link {
-        background: rgba(56, 189, 248, 0.2) !important;
+        background: rgba(56, 189, 248, 0.22) !important;
+        box-shadow: inset 3px 0 0 #38bdf8;
+      }
+      .active-link .nav-icon,
+      .active-link .nav-label,
+      .nav-item:hover .nav-label {
         color: #ffffff !important;
         font-weight: 600;
       }
