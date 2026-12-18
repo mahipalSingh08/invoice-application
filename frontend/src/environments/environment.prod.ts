@@ -9,5 +9,6 @@
 export const environment = {
   production: true,
   // Replace with your deployed Render backend URL before deploying to Vercel
-  apiUrl: 'https://your-render-backend.onrender.com',
+  apiUrl: 'https://invoice-application-01dq.onrender.com',
+  // frontend url: https://invoice-application-rust.vercel.app
 };
